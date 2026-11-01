@@ -222,6 +222,17 @@ namespace SharpGIS.SelfTest
                 "参数：JSON 往返保留三期数据");
             log.Check(json.Contains("\\u8015\\u5730") || json.Contains("耕地"),
                 "参数：中文类别名已写入 JSON");
+
+            // 预测驱动因子必须落在 rf.predict_drivers（引擎只读这一层）。
+            // 曾经写到 rf.train.predict_drivers，导致该功能静默失效、永远回落到训练驱动。
+            var rf = back["rf"] as Dictionary<string, object>;
+            var train = rf != null && rf.ContainsKey("train")
+                ? rf["train"] as Dictionary<string, object> : null;
+            bool predDriversAtRightLevel = rf != null && rf.ContainsKey("predict_drivers");
+            bool noDeadKey = train == null || !train.ContainsKey("predict_drivers");
+            log.Check(predDriversAtRightLevel && noDeadKey,
+                "参数：预测驱动因子写在 rf.predict_drivers（非 rf.train 下）",
+                "rf.predict_drivers=" + predDriversAtRightLevel + " rf.train 无该键=" + noDeadKey);
         }
 
         private static CaMarkovParams BuildParams(string f1, string f2, string f3, string fdem, string fslope)

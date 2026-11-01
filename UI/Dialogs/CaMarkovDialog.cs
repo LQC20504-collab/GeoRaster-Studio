@@ -27,6 +27,7 @@ namespace SharpGIS.UI.Dialogs
         // 页 1
         private ListBox _periodList;
         private NumericUpDown _noData;
+        private Label _noDataHint;
         private NumericUpDown _periodBand;
         private NumericUpDown _periodYear;
         private bool _syncingPeriodEditor;
@@ -132,12 +133,27 @@ namespace SharpGIS.UI.Dialogs
             p1.Controls.Add(B(Lang.T("移除"), 536, 150, 104, 26, (s, e) => RemovePeriod()));
 
             p1.Controls.Add(L(Lang.T("无效值"), 8, 206, 52));
-            _noData = N(-1e9, 1e9, 0, 0, 1, 64, 204, 88);
+            // 无效值必须落在 0..65535：引擎按 max(像元值) 选 uint8/uint16，
+            // 负数会被 astype(uint8) 环绕、超过 65535 无法写入，两者都会把输出写坏。
+            _noData = N(0, 65535, 0, 0, 1, 64, 204, 88);
             p1.Controls.Add(_noData);
             p1.Controls.Add(L(Lang.T("类别数"), 168, 206, 52));
             _classCount = N(0, 256, 0, 0, 1, 224, 204, 72);
             p1.Controls.Add(_classCount);
             p1.Controls.Add(L(Lang.T("0 = 自动推断"), 304, 206, 120, 18, true));
+
+            // 短提示放在右侧空位；完整说明放悬浮提示，避免长文案撑破布局
+            _noDataHint = L(Lang.T("≤255 时内嵌类别色表"), 430, 206, 260, 18, true);
+            _noDataHint.BackColor = Color.Transparent;
+            p1.Controls.Add(_noDataHint);
+            // WinForms 的 Control 没有 ToolTipText（那是 WPF），要用 ToolTip 组件
+            var noDataTip = new ToolTip { AutoPopDelay = 12000, InitialDelay = 400 };
+            noDataTip.SetToolTip(_noData, Lang.T(
+                "无效值必须是 0~65535 的整数。引擎按最大像元值选择输出类型：\r\n"
+                + "≤255 写 uint8 并内嵌 256 色类别色表，加载后直接按类别着色；\r\n"
+                + ">255 写 uint16，不含色表，加载后呈灰度。\r\n"
+                + "负值会被写坏（数值环绕），因此不允许。"));
+            _noData.ValueChanged += (s2, e) => UpdateNoDataHint();
 
             p1.Controls.Add(L(Lang.T("转移矩阵来源"), 8, 236, 96));
             _transition = C(106, 234, 264,
@@ -457,6 +473,20 @@ namespace SharpGIS.UI.Dialogs
             else if (_periodList.Items.Count > 0) _periodList.SelectedIndex = _periodList.Items.Count - 1;
             SyncPeriodEditor();
             UpdatePeriodHint();
+        }
+
+        /// <summary>
+        /// 刷新无效值的提示与配色：>255 时输出会变成 uint16、丢失类别色彩表，
+        /// 所以即使允许也要显式提醒，避免用户以为加载后会是彩色分类图。
+        /// </summary>
+        private void UpdateNoDataHint()
+        {
+            if (_noDataHint == null) return;
+            bool losesColormap = (int)_noData.Value > 255;
+            _noDataHint.Text = losesColormap
+                ? Lang.T(">255 时无色表（灰度输出）")
+                : Lang.T("≤255 时内嵌类别色表");
+            _noDataHint.ForeColor = losesColormap ? Theme.Warn : Theme.TextDim;
         }
 
         /// <summary>把「波段 / 年份」两个编辑框同步成当前选中时期的值。</summary>
@@ -864,6 +894,8 @@ namespace SharpGIS.UI.Dialogs
                 if (!File.Exists(period.Path))
                     return Lang.T("文件不存在：") + period.Path;
             }
+
+            UpdateNoDataHint();
 
             string gridError = CheckGrids();
             if (gridError != null) return gridError;

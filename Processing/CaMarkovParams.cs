@@ -278,10 +278,12 @@ namespace SharpGIS.Processing
             {
                 { "model", string.IsNullOrWhiteSpace(ModelPath) ? null : ModelPath },
                 { "force_train", ForceTrain },
+                // 注意：预测用驱动因子必须写在 rf.predict_drivers（引擎只读这一层），
+                // 写到 rf.train.predict_drivers 会被忽略、静默回落到训练驱动。
+                { "predict_drivers", PredictionDrivers.Count > 0 ? DriversJson(PredictionDrivers) : null },
                 { "train", new Dictionary<string, object>
                     {
                         { "drivers", DriversJson(TrainingDrivers) },
-                        { "predict_drivers", PredictionDrivers.Count > 0 ? DriversJson(PredictionDrivers) : null },
                         { "n_estimators", Trees },
                         { "max_depth", MaxDepth },
                         { "imbalance", Imbalance },

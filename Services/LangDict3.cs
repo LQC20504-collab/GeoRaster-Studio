@@ -282,6 +282,18 @@ namespace SharpGIS.Services
             d["自定义投影（{0}）"] = "Custom projection ({0})";
             d["解释器不存在："] = "Interpreter not found: ";
             d["波段 {0}（{1}）"] = "Band {0} ({1})";
+            d["≤255 时内嵌类别色表"] = "≤255: class palette embedded";
+            d[">255 时无色表（灰度输出）"] = ">255: no palette (greyscale output)";
+            d["无效值必须是 0~65535 的整数。引擎按最大像元值选择输出类型：\r\n"
+                + "≤255 写 uint8 并内嵌 256 色类别色表，加载后直接按类别着色；\r\n"
+                + ">255 写 uint16，不含色表，加载后呈灰度。\r\n"
+                + "负值会被写坏（数值环绕），因此不允许。"] =
+                "NoData must be an integer in 0~65535. The engine picks the output type "
+                + "from the largest pixel value://r//n"
+                + "≤255 writes uint8 with an embedded 256-colour class palette, so the "
+                + "layer is coloured by class on load;\r\n"
+                + ">255 writes uint16 without a palette, so it loads as greyscale.\r\n"
+                + "Negative values corrupt the output (integer wrap-around) and are rejected.";
             d["（网格不一致：{0}）"] = " (grid mismatch: {0})";
             d["CA-Markov 引擎运行失败（退出码 {0}）"] =
                 "The CA-Markov engine failed (exit code {0})";
