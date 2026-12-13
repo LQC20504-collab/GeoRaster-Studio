@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Threading;
-using SharpGIS.Processing;
+using GeoRaster.Processing;
 
-using SharpGIS.Services;
-namespace SharpGIS.Services
+using GeoRaster.Services;
+namespace GeoRaster.Services
 {
     /// <summary>一次 Python 子进程执行的结果。</summary>
     public sealed class PythonRunResult

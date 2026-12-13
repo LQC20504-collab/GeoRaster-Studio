@@ -1,9 +1,9 @@
 using System;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
         /// <summary>KMeans 分类参数。</summary>
     public sealed class KMeansOptions

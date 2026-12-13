@@ -1,7 +1,7 @@
 using System;
 using OSGeo.GDAL;
 
-namespace SharpGIS.Models
+namespace GeoRaster.Models
 {
         /// <summary>单波段统计信息（抽样计算并缓存）。</summary>
     public sealed class BandStats

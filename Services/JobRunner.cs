@@ -2,11 +2,11 @@ using System;
 using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
-using SharpGIS.Processing;
-using SharpGIS.UI;
+using GeoRaster.Processing;
+using GeoRaster.UI;
 
-using SharpGIS.Services;
-namespace SharpGIS.Services
+using GeoRaster.Services;
+namespace GeoRaster.Services
 {
     /// <summary>后台任务的三种结局。</summary>
     public enum JobOutcome
@@ -84,7 +84,7 @@ namespace SharpGIS.Services
                     }
                 });
                 thread.IsBackground = true;
-                thread.Name = "SharpGIS-Job";
+                thread.Name = "GeoRasterStudio-Job";
                 thread.Start();
 
                 form.ShowDialog(owner);

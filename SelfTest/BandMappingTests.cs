@@ -1,11 +1,11 @@
 using System;
 using System.IO;
 using OSGeo.GDAL;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Services;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>
     /// 波段映射自检：占位符 b1/b2 与实际（图层, 波段）的绑定、跨文件读取、网格一致性与各类拒绝条件。

@@ -2,12 +2,12 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Services;
-using SharpGIS.UI.Panels;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Services;
+using GeoRaster.UI.Panels;
 
-namespace SharpGIS.UI
+namespace GeoRaster.UI
 {
     /// <summary>主窗体：菜单 + 工具栏 + 图层面板 + 地图画布 + 属性面板 + 状态栏。</summary>
     public partial class MainForm : Form
@@ -32,7 +32,7 @@ namespace SharpGIS.UI
         {
             BuildUi();
             WireEvents();
-            Text = Lang.T("SharpGIS 1.0 — 栅格遥感影像处理平台");
+            Text = Lang.T("GeoRaster Studio 1.0 — 栅格遥感影像处理平台");
             StartPosition = FormStartPosition.CenterScreen;
             ClientSize = new Size(1440, 900);
             MinimumSize = new Size(1000, 640);
@@ -179,7 +179,7 @@ namespace SharpGIS.UI
 
             var help = new ToolStripMenuItem(Lang.T("帮助(&H)"));
             help.DropDownItems.Add(Item(Lang.T("快捷键一览"), Keys.F1, (s, e) => ShowShortcuts()));
-            help.DropDownItems.Add(Item(Lang.T("关于 SharpGIS"), Keys.None, (s, e) => ShowAbout()));
+            help.DropDownItems.Add(Item(Lang.T("关于 GeoRaster Studio"), Keys.None, (s, e) => ShowAbout()));
 
             var language = new ToolStripMenuItem(Lang.T("语言(&G)"));
             language.DropDownItems.Add(LanguageItem("中文", Lang.Chinese));
@@ -313,7 +313,7 @@ namespace SharpGIS.UI
 
         private void ShowAbout()
         {
-            Info(Lang.T("SharpGIS 1.0\r\n\r\nC# + GDAL 实现的栅格 GIS（QGIS 栅格功能子集）\r\n") +
+            Info(Lang.T("GeoRaster Studio 1.0\r\n\r\nC# + GDAL 实现的栅格 GIS（QGIS 栅格功能子集）\r\n") +
                  Lang.T("GDAL 版本：") + GdalBootstrap.GdalVersion + "\r\n" +
                  Lang.T("支持多图层叠加、符号化、直方图、识别、重投影、裁剪、波段计算、DEM、滤波、融合、分类等。\r\n") +
                  Lang.T("不包含矢量功能。"));
@@ -830,7 +830,7 @@ namespace SharpGIS.UI
         /// <summary>把图层重投影到工程坐标系（输出临时 VRT，源文件保持只读）。</summary>
         private RasterLayer ReprojectToProject(RasterLayer layer, RasterLayer reference)
         {
-            string vrtDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "SharpGIS");
+            string vrtDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "GeoRasterStudio");
             try { Directory.CreateDirectory(vrtDir); } catch { }
             string vrt = System.IO.Path.Combine(vrtDir, "reproj_" + Guid.NewGuid().ToString("N") + ".vrt");
 
@@ -882,7 +882,7 @@ namespace SharpGIS.UI
             }
         }
 
-        private void Info(string text) { MessageBox.Show(this, text, "SharpGIS", MessageBoxButtons.OK, MessageBoxIcon.Information); }
-        private void Warn(string text) { MessageBox.Show(this, text, "SharpGIS", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        private void Info(string text) { MessageBox.Show(this, text, "GeoRaster Studio", MessageBoxButtons.OK, MessageBoxIcon.Information); }
+        private void Warn(string text) { MessageBox.Show(this, text, "GeoRaster Studio", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
     }
 }

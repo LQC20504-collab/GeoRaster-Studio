@@ -1,9 +1,9 @@
 using System;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
         /// <summary>融合方法：Brovey 变换、IHS 变换、HPF 高通滤波。</summary>
     public enum FusionMethod { Brovey, IHS, Hpf }

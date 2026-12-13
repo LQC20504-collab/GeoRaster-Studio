@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace SharpGIS.Services
+namespace GeoRaster.Services
 {
     /// <summary>
     /// 极简双语支持：中文文案即键，英文译文集中在 LangDict*.cs。
@@ -27,13 +27,13 @@ namespace SharpGIS.Services
         /// <summary>当前是否为英文界面。</summary>
         public static bool IsEnglish { get { return _current == English; } }
 
-        /// <summary>语言设置的保存位置（%APPDATA%\SharpGIS\language.txt）。</summary>
+        /// <summary>语言设置的保存位置（%APPDATA%\GeoRasterStudio\language.txt）。</summary>
         public static string SettingsPath
         {
             get
             {
                 string dir = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SharpGIS");
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GeoRasterStudio");
                 return Path.Combine(dir, "language.txt");
             }
         }

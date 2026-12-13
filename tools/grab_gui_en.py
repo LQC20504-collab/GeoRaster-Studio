@@ -12,12 +12,12 @@ import time
 from PIL import Image
 
 EXE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                   "bin", "Debug", "net48", "SharpGIS.exe")
+                   "bin", "Debug", "net48", "GeoRasterStudio.exe")
 OUT = os.path.join(os.environ["TEMP"], "sgcam_gui_en")
 if not os.path.isdir(OUT):
     os.makedirs(OUT)
 
-LANG_FILE = os.path.join(os.environ["APPDATA"], "SharpGIS", "language.txt")
+LANG_FILE = os.path.join(os.environ["APPDATA"], "GeoRasterStudio", "language.txt")
 
 
 def write_lang(code):
@@ -95,7 +95,7 @@ def main():
 
     shot = 0
     for hwnd, title in hwnds:
-        if "SharpGIS" in title:
+        if "GeoRaster Studio" in title:
             p = os.path.join(OUT, "main_en.png")
             if grab(hwnd, p):
                 shot += 1

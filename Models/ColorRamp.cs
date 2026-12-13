@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 
-using SharpGIS.Services;
-namespace SharpGIS.Models
+using GeoRaster.Services;
+namespace GeoRaster.Models
 {
         /// <summary>色带：由若干控制点线性插值，采样为 0~1 归一化色值。</summary>
     public sealed class ColorRamp

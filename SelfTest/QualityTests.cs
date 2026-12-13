@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Services;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>
     /// 质量整改专项自检：取消语义、旁文件清理、两阶段进度、以及本轮新增的三个算子。

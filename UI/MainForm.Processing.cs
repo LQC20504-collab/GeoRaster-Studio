@@ -1,10 +1,10 @@
 using System;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.UI.Dialogs;
+using GeoRaster.Models;
+using GeoRaster.UI.Dialogs;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI
+using GeoRaster.Services;
+namespace GeoRaster.UI
 {
     /// <summary>处理工具箱菜单入口：打开参数对话框，执行后按需加载结果。</summary>
     public partial class MainForm

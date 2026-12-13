@@ -2,12 +2,12 @@ using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Rendering;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Rendering;
+using GeoRaster.Services;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>
     /// 导出格式一致性：同一图层导出为 GeoTIFF 与 Erdas IMG 后，

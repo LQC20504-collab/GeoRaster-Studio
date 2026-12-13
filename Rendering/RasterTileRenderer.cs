@@ -1,8 +1,8 @@
 using System;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-namespace SharpGIS.Rendering
+namespace GeoRaster.Rendering
 {
         /// <summary>一个图层在当前视图中的源窗口与目标屏幕矩形。</summary>
     public struct TilePlacement

@@ -1,15 +1,15 @@
 using System;
 using System.IO;
-using SharpGIS.Models;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Services;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>无交互自检入口。以退出码作为判定依据：0=全部通过，1=有失败，2=GDAL 不可用。</summary>
     internal static class SelfTestRunner
     {
         /// <summary>
-        /// 解析测试数据目录：命令行 --data 优先，其次环境变量 SHARPGIS_TESTDATA，
+        /// 解析测试数据目录：命令行 --data 优先，其次环境变量 GEORASTER_TESTDATA，
         /// 最后是当前目录下的 testdata。仓库不附带测试影像，需自备。
         /// </summary>
         private static string ResolveDataDir(CommandLine cli)
@@ -17,7 +17,7 @@ namespace SharpGIS.SelfTest
             string fromCli = cli.Get("data");
             if (!string.IsNullOrWhiteSpace(fromCli)) return fromCli;
 
-            string fromEnv = Environment.GetEnvironmentVariable("SHARPGIS_TESTDATA");
+            string fromEnv = Environment.GetEnvironmentVariable("GEORASTER_TESTDATA");
             if (!string.IsNullOrWhiteSpace(fromEnv)) return fromEnv;
 
             return Path.Combine(Environment.CurrentDirectory, "testdata");
@@ -39,7 +39,7 @@ namespace SharpGIS.SelfTest
 
             string dataDir = ResolveDataDir(cli);
             var log = new TestLog(outDir);
-            log.Info("SharpGIS 自检  step=" + step);
+            log.Info("GeoRaster Studio 自检  step=" + step);
             log.Info("GDAL=" + GdalBootstrap.GdalVersion + "  输出=" + outDir + "  数据=" + dataDir);
 
             bool runAll = step == "all";

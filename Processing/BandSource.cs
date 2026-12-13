@@ -1,9 +1,9 @@
 using System;
 using System.Text;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
     /// <summary>
     /// 一个波段引用：某个图层的某个物理波段（1 基）。

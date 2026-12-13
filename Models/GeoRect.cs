@@ -1,6 +1,6 @@
 using System;
 
-namespace SharpGIS.Models
+namespace GeoRaster.Models
 {
         /// <summary>地理范围矩形（地图单位）。</summary>
     public struct GeoRect

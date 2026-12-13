@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace SharpGIS.UI
+namespace GeoRaster.UI
 {
     /// <summary>暗色主题：统一调色板与控件渲染器（自绘菜单/工具栏，避免系统浅色主题破坏观感）。</summary>
     public static class Theme

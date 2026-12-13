@@ -3,8 +3,8 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-using SharpGIS.Services;
-namespace SharpGIS
+using GeoRaster.Services;
+namespace GeoRaster
 {
     internal static class Program
     {
@@ -48,7 +48,7 @@ namespace SharpGIS
 
             if (!GdalBootstrap.Usable)
             {
-                MessageBox.Show(GdalBootstrap.LastError, Lang.T("SharpGIS 启动失败"),
+                MessageBox.Show(GdalBootstrap.LastError, Lang.T("GeoRaster Studio 启动失败"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 

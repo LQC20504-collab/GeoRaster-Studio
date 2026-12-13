@@ -2,10 +2,10 @@ using System;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Services;
 
-namespace SharpGIS.UI.Panels
+namespace GeoRaster.UI.Panels
 {
     /// <summary>元数据面板：驱动、尺寸、波段、投影、变换、NoData、压缩与统计。</summary>
     public class MetadataPanel : UserControl

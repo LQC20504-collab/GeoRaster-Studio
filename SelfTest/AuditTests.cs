@@ -6,13 +6,13 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Services;
-using SharpGIS.UI;
-using SharpGIS.UI.Dialogs;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Services;
+using GeoRaster.UI;
+using GeoRaster.UI.Dialogs;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>
     /// 界面与功能巡检：

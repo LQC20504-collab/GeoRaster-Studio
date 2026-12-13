@@ -2,8 +2,8 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI.Dialogs
+using GeoRaster.Services;
+namespace GeoRaster.UI.Dialogs
 {
     /// <summary>
     /// 单行文本输入对话框（项目里没有系统 InputBox，这里给一个暗色风格的最小实现）。

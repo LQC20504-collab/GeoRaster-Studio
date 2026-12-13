@@ -13,6 +13,10 @@ artifacts/
 # ---- 本机 agent / 编辑器状态 ----
 .workbuddy/
 
+# ---- Python 缓存（Engine 由用户本机解释器运行时生成）----
+__pycache__/
+*.pyc
+
 # ---- GDAL/PROJ 旁文件（源数据只读，正常不应出现）----
 *.aux.xml
 *.ovr

@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
     /// <summary>
     /// 波段计算器：按块读取参与波段 → 逐像素求值 → 写出 Float32 影像（保留参考图层的地理参考）。

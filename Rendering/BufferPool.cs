@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 
-namespace SharpGIS.Rendering
+namespace GeoRaster.Rendering
 {
     /// <summary>极简数组池：避免每帧重复分配几 MB 的缓冲区导致 LOH 压力。</summary>
     internal static class BufferPool

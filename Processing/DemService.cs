@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
         /// <summary>DEM 派生参数。</summary>
     public sealed class DemParams
@@ -137,7 +137,7 @@ namespace SharpGIS.Processing
         /// <summary>生成 gdal 色表文件（纯 ASCII 路径，避免中文路径在这条通道上出问题）。</summary>
         private static string WriteColorFile(ColorRamp ramp, double min, double max)
         {
-            string dir = Path.Combine(Path.GetTempPath(), "SharpGIS");
+            string dir = Path.Combine(Path.GetTempPath(), "GeoRasterStudio");
             Directory.CreateDirectory(dir);
             string path = Path.Combine(dir, "dem_color_" + Guid.NewGuid().ToString("N") + ".txt");
 

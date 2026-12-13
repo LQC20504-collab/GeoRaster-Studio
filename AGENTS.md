@@ -1,20 +1,20 @@
 # AGENTS.md
 
-SharpGIS: Windows desktop raster GIS (QGIS-like) — WinForms UI on GDAL, with the CA-Markov
+GeoRaster Studio: Windows desktop raster GIS (QGIS-like) — WinForms UI on GDAL, with the CA-Markov
 land-change model delegated to a Python subprocess. UI text and code comments are Chinese.
 
 ## Build
 
 ```bash
-dotnet build SharpGIS.csproj      # always name the csproj
+dotnet build GeoRasterStudio.csproj      # always name the csproj
 ```
 
-- `dotnet build` alone may pick `SharpGIS.slnx` and produce a second output tree. Output must be
-  `bin\Debug\net48\SharpGIS.exe` — check its timestamp before trusting a self-test run.
+- `dotnet build` alone may pick `GeoRasterStudio.slnx` and produce a second output tree. Output must be
+  `bin\Debug\net48\GeoRasterStudio.exe` — check its timestamp before trusting a self-test run.
 - Use the `dotnet` CLI only. Invoking MSBuild from a Visual Studio install is blocked on this machine.
 - Hard constraints: `net48`, `LangVersion 8.0`, `Nullable disable`, `AllowUnsafeBlocks`,
   `PlatformTarget=x64`, `WinExe`. On net48 there is no `<UseWindowsForms>`; WinForms/Drawing are
-  explicit `<Reference>`s in `SharpGIS.csproj`.
+  explicit `<Reference>`s in `GeoRasterStudio.csproj`.
 - GDAL 3.12.1 natives are placed by the custom `CopyGdalRuntime` target into `$(OutDir)gdal\x64`.
   Do not re-enable `CopyGDALInteropFiles` / `ContentGDALInteropFiles`: the package defaults flatten
   x86 natives into the output root and break `GdalBootstrap`.
@@ -24,13 +24,13 @@ dotnet build SharpGIS.csproj      # always name the csproj
 ## Tests: the self-test binary, not a test framework
 
 There is no xUnit/NUnit. `--selftest` runs steps against the built exe and needs external raster
-fixtures that are **not in the repo**. Point `SHARPGIS_TESTDATA` (or `--data=<dir>`) at a folder with
+fixtures that are **not in the repo**. Point `GEORASTER_TESTDATA` (or `--data=<dir>`) at a folder with
 `TMtest.tif`, `multi.tif`, `pan.tif`.
 
 ```bash
-bin\Debug\net48\SharpGIS.exe --selftest            # all steps
-bin\Debug\net48\SharpGIS.exe --selftest --step=ui --out=artifacts\ui
-bin\Debug\net48\SharpGIS.exe --selftest --step=lang --lang=en
+bin\Debug\net48\GeoRasterStudio.exe --selftest            # all steps
+bin\Debug\net48\GeoRasterStudio.exe --selftest --step=ui --out=artifacts\ui
+bin\Debug\net48\GeoRasterStudio.exe --selftest --step=lang --lang=en
 ```
 
 - Steps: `open | render | process | camarkov | ui | audit | lang`; `--data=<dir>` overrides fixtures,
@@ -39,7 +39,7 @@ bin\Debug\net48\SharpGIS.exe --selftest --step=lang --lang=en
   harness reports failures by name in `TestLog` output and saves PNG screenshots for eyeballing.
 - `--step=lang` alone hides i18n bugs; only a full run exercises the "class already initialized"
   ordering problems. Run the full suite for anything touching `Lang`/`LangDict*`/`Theme`.
-- `bin\Debug\net48\SharpGIS.exe --probe` dumps the real GDAL C# binding signatures to
+- `bin\Debug\net48\GeoRasterStudio.exe --probe` dumps the real GDAL C# binding signatures to
   `artifacts\api_probe.log`. Consult it before writing GDAL calls; binding names differ from
   upstream docs (`GDALWarpAppOptions`/`GDALTranslateOptions`/`GDALDEMProcessingOptions`,
   `RIOResampleAlg.GRIORA_*`, `Gdal.GDALProgressFuncDelegate`).

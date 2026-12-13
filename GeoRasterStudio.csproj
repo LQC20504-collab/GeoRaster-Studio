@@ -5,10 +5,10 @@
     <TargetFramework>net48</TargetFramework>
     <LangVersion>8.0</LangVersion>
     <Nullable>disable</Nullable>
-    <RootNamespace>SharpGIS</RootNamespace>
-    <AssemblyName>SharpGIS</AssemblyName>
-    <Product>SharpGIS</Product>
-    <AssemblyTitle>SharpGIS 栅格遥感影像处理平台</AssemblyTitle>
+    <RootNamespace>GeoRaster</RootNamespace>
+    <AssemblyName>GeoRasterStudio</AssemblyName>
+    <Product>GeoRaster Studio</Product>
+    <AssemblyTitle>GeoRaster Studio 栅格遥感影像处理平台</AssemblyTitle>
     <Version>1.0.0</Version>
 
     <!-- 固定输出到 bin\<Configuration>\net48，避免因 Platform 变化产生第二套输出目录 -->

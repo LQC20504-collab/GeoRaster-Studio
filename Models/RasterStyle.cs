@@ -1,7 +1,7 @@
 using System;
 
-using SharpGIS.Services;
-namespace SharpGIS.Models
+using GeoRaster.Services;
+namespace GeoRaster.Models
 {
         /// <summary>渲染方式：单波段灰度、多波段 RGB、调色板。</summary>
     public enum RenderMode { Gray, Rgb, Palette }

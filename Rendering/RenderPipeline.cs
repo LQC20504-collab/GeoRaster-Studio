@@ -2,9 +2,9 @@ using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-namespace SharpGIS.Rendering
+namespace GeoRaster.Rendering
 {
     public enum RenderQuality { Fast, Full }
 

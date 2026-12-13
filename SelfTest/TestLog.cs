@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>自检日志：同时写控制台与 selftest.log，并统计 FAIL。</summary>
     internal sealed class TestLog

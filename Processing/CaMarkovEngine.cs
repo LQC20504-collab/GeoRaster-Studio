@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
-using SharpGIS.Services;
+using GeoRaster.Services;
 
-namespace SharpGIS.Processing
+namespace GeoRaster.Processing
 {
     /// <summary>一次引擎调用的请求：参数 + 输出位置。</summary>
     public sealed class CaMarkovRequest
@@ -64,7 +64,7 @@ namespace SharpGIS.Processing
             if (!env.Usable)
                 throw new InvalidOperationException(Lang.T("无法运行 CA-Markov 引擎：\r\n") + env.Describe());
 
-            string workDir = Path.Combine(Path.GetTempPath(), "SharpGIS",
+            string workDir = Path.Combine(Path.GetTempPath(), "GeoRasterStudio",
                 "camarkov_" + Guid.NewGuid().ToString("N").Substring(0, 10));
             Directory.CreateDirectory(workDir);
 

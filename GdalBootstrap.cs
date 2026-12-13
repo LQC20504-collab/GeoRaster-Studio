@@ -6,8 +6,8 @@ using System.Runtime.InteropServices;
 using Gdal = OSGeo.GDAL.Gdal;
 using Ogr = OSGeo.OGR.Ogr;
 
-using SharpGIS.Services;
-namespace SharpGIS
+using GeoRaster.Services;
+namespace GeoRaster
 {
     /// <summary>
     /// GDAL 运行时引导：定位并注册原生库目录，设置 GDAL 配置项后注册驱动。
@@ -59,7 +59,7 @@ namespace SharpGIS
                 {
                     _usable = false;
                     LastError = DescribeFailure(ex);
-                    Trace.WriteLine(LastError, "SharpGIS");
+                    Trace.WriteLine(LastError, "GeoRasterStudio");
                 }
             }
         }

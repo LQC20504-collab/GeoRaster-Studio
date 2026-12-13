@@ -1,8 +1,8 @@
 using System;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-namespace SharpGIS.Rendering
+namespace GeoRaster.Rendering
 {
     /// <summary>
     /// 单通道查找表：灰阶/RGB 通道为 1024 级（<see cref="StretchEngine.LutSize"/>）；

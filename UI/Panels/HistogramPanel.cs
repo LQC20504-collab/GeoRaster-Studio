@@ -2,10 +2,10 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI.Panels
+using GeoRaster.Services;
+namespace GeoRaster.UI.Panels
 {
     /// <summary>直方图面板：显示统计直方图与累积分布，可拖动两个端点设定拉伸区间。</summary>
     public class HistogramPanel : UserControl

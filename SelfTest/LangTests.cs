@@ -5,13 +5,13 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Services;
-using SharpGIS.UI;
-using SharpGIS.UI.Dialogs;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Services;
+using GeoRaster.UI;
+using GeoRaster.UI.Dialogs;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>
     /// 英文界面自检：切到英文后，遍历主窗口与各对话框的可见文案，

@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace SharpGIS.Services
+namespace GeoRaster.Services
 {
-    /// <summary>最近打开文件列表（%APPDATA%\SharpGIS\recent.txt）。</summary>
+    /// <summary>最近打开文件列表（%APPDATA%\GeoRasterStudio\recent.txt）。</summary>
     public static class RecentFiles
     {
         private const int MaxItems = 10;
@@ -14,7 +14,7 @@ namespace SharpGIS.Services
             get
             {
                 string dir = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SharpGIS");
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GeoRasterStudio");
                 return Path.Combine(dir, "recent.txt");
             }
         }

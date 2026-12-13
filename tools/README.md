@@ -1,6 +1,6 @@
 # tools —— 开发辅助脚本
 
-这些脚本**不参与程序运行**，也不会被复制到输出目录（`SharpGIS.csproj` 只收录
+这些脚本**不参与程序运行**，也不会被复制到输出目录（`GeoRasterStudio.csproj` 只收录
 `Engine\` 与 `Models\` 等运行时需要的文件）。
 
 | 脚本 | 用途 |

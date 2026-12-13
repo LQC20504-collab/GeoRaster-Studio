@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
     /// <summary>
     /// 占位符槽位（b1、b2 …）到实际 (图层, 波段) 的映射表。

@@ -1,10 +1,10 @@
 using System;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.Processing;
+using GeoRaster.Models;
+using GeoRaster.Processing;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI.Dialogs
+using GeoRaster.Services;
+namespace GeoRaster.UI.Dialogs
 {
     /// <summary>格式转换 / 导出。</summary>
     public sealed class ExportDialog : ProcessingDialogBase

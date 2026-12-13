@@ -2,11 +2,11 @@ using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
-using SharpGIS.Models;
-using SharpGIS.Rendering;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Rendering;
+using GeoRaster.Services;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>渲染管线自检：产出多组 PNG 供目视核对，并做自动化断言。</summary>
     internal static class RenderTests

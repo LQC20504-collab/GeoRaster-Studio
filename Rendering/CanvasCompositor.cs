@@ -1,7 +1,7 @@
 using System;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-namespace SharpGIS.Rendering
+namespace GeoRaster.Rendering
 {
     /// <summary>
     /// 把 tile 合成到画布缓冲（32bppPArgb，内存序 B,G,R,A）。

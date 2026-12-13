@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI.Panels
+using GeoRaster.Services;
+namespace GeoRaster.UI.Panels
 {
     /// <summary>符号化面板：波段选择、色带、拉伸、色调、混合与重采样，修改即时生效。</summary>
     public class SymbologyPanel : UserControl

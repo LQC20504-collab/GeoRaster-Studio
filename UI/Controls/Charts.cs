@@ -4,8 +4,8 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI.Controls
+using GeoRaster.Services;
+namespace GeoRaster.UI.Controls
 {
     /// <summary>矩阵热力图：用于转移概率、转移计数、转移预算与混淆矩阵。</summary>
     public sealed class MatrixHeatmap : Control

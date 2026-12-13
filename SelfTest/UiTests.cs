@@ -4,10 +4,10 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.UI;
+using GeoRaster.Models;
+using GeoRaster.UI;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>界面自检：真实创建主窗体、加载影像、截图，用于目视核对 UI 与渲染效果。</summary>
     internal static class UiTests
@@ -137,22 +137,22 @@ namespace SharpGIS.SelfTest
         }
 
         /// <summary>纯逻辑与文案校验：模式启用矩阵、取消结果归类、菜单文案。</summary>
-        private static void StaticChecks(TestLog log, MainForm form, SharpGIS.Models.RasterLayer layer)
+        private static void StaticChecks(TestLog log, MainForm form, GeoRaster.Models.RasterLayer layer)
         {
             // 1) WarpModeRules 矩阵
-            var m0 = SharpGIS.UI.Dialogs.WarpModeRules.For(0);
-            var m2 = SharpGIS.UI.Dialogs.WarpModeRules.For(2);
-            var m4 = SharpGIS.UI.Dialogs.WarpModeRules.For(4);
+            var m0 = GeoRaster.UI.Dialogs.WarpModeRules.For(0);
+            var m2 = GeoRaster.UI.Dialogs.WarpModeRules.For(2);
+            var m4 = GeoRaster.UI.Dialogs.WarpModeRules.For(4);
             bool matrix = m0.Srs && !m0.Extent && !m0.Reference
                        && !m2.Srs && m2.Extent && m2.Reference && m2.SizeOverride
                        && !m4.Resample && !m4.PixelSize && m4.Bands;
             log.Check(matrix, "Warp 模式启用矩阵", "0=坐标系 / 2=范围+参考 / 4=仅波段");
 
             // 2) 取消与失败的归类不靠字符串
-            var okRes = SharpGIS.Services.JobRunner.Classify("out.tif", null, false, false);
-            var failRes = SharpGIS.Services.JobRunner.Classify(null, new Exception("boom"), false, false);
-            var cancelRes = SharpGIS.Services.JobRunner.Classify(null, null, true, true);
-            log.Check(okRes.Ok && failRes.Outcome == SharpGIS.Services.JobOutcome.Failed
+            var okRes = GeoRaster.Services.JobRunner.Classify("out.tif", null, false, false);
+            var failRes = GeoRaster.Services.JobRunner.Classify(null, new Exception("boom"), false, false);
+            var cancelRes = GeoRaster.Services.JobRunner.Classify(null, null, true, true);
+            log.Check(okRes.Ok && failRes.Outcome == GeoRaster.Services.JobOutcome.Failed
                       && cancelRes.IsCancelled, "任务结果归类（成功/失败/取消）",
                       okRes.Outcome + "/" + failRes.Outcome + "/" + cancelRes.Outcome);
 
@@ -170,7 +170,7 @@ namespace SharpGIS.SelfTest
             log.Check(textOk, "滤波菜单与算法一致", filterText ?? "未找到菜单项");
 
             // 4) 裁剪模式对话框应以“按范围裁剪”打开
-            using (var crop = new SharpGIS.UI.Dialogs.WarpDialog(layer, layer.Extent, layer.PixelSizeX, 2, form.Stack))
+            using (var crop = new GeoRaster.UI.Dialogs.WarpDialog(layer, layer.Extent, layer.PixelSizeX, 2, form.Stack))
             {
                 crop.StartPosition = FormStartPosition.Manual;
                 crop.Location = new Point(60, 60);
@@ -192,7 +192,7 @@ namespace SharpGIS.SelfTest
         private static void BandCalcUiChecks(TestLog log, MainForm form, RasterLayer layer, string outDir)
         {
             if (layer == null) return;
-            using (var dlg = new SharpGIS.UI.Dialogs.BandCalcDialog(layer))
+            using (var dlg = new GeoRaster.UI.Dialogs.BandCalcDialog(layer))
             {
                 dlg.StartPosition = FormStartPosition.Manual;
                 dlg.Location = new Point(40, 40);
@@ -271,27 +271,27 @@ namespace SharpGIS.SelfTest
                 {
                     string uiPath = Path.Combine(outDir, "bandcalc_ui_map.tif");
                     string refPath = Path.Combine(outDir, "bandcalc_ui_ref.tif");
-                    SharpGIS.Processing.ProcessingUtil.DeleteOutputSet(uiPath);
-                    SharpGIS.Processing.ProcessingUtil.DeleteOutputSet(refPath);
+                    GeoRaster.Processing.ProcessingUtil.DeleteOutputSet(uiPath);
+                    GeoRaster.Processing.ProcessingUtil.DeleteOutputSet(refPath);
 
                     expr.Text = "b1";
                     Pump(1);
                     dlg.SetMappingForTest(1, layer, 5);
 
-                    var capture = typeof(SharpGIS.UI.Dialogs.ProcessingDialogBase)
+                    var capture = typeof(GeoRaster.UI.Dialogs.ProcessingDialogBase)
                         .GetMethod("CaptureParameters", BindingFlags.Instance | BindingFlags.NonPublic);
-                    var runCore = typeof(SharpGIS.UI.Dialogs.ProcessingDialogBase)
+                    var runCore = typeof(GeoRaster.UI.Dialogs.ProcessingDialogBase)
                         .GetMethod("RunCore", BindingFlags.Instance | BindingFlags.NonPublic);
                     if (capture != null && runCore != null)
                     {
-                        var reporter = new SharpGIS.Processing.ProgressReporter((p, m) => { }, () => false, 0.0);
+                        var reporter = new GeoRaster.Processing.ProgressReporter((p, m) => { }, () => false, 0.0);
                         capture.Invoke(dlg, null);
                         runCore.Invoke(dlg, new object[] { reporter, uiPath });
-                        SharpGIS.Processing.BandCalculator.Run(layer, "b5", refPath, reporter);
+                        GeoRaster.Processing.BandCalculator.Run(layer, "b5", refPath, reporter);
 
                         double meanMapped = 0, meanDirect = 0;
-                        using (var a = SharpGIS.Services.DatasetService.Open(uiPath)) meanMapped = a.Stats(1).Mean;
-                        using (var b = SharpGIS.Services.DatasetService.Open(refPath)) meanDirect = b.Stats(1).Mean;
+                        using (var a = GeoRaster.Services.DatasetService.Open(uiPath)) meanMapped = a.Stats(1).Mean;
+                        using (var b = GeoRaster.Services.DatasetService.Open(refPath)) meanDirect = b.Stats(1).Mean;
                         log.Check(Math.Abs(meanMapped - meanDirect) < 1e-6,
                             "对话框映射生效（b1→波段 5 等于直接算 b5）",
                             string.Format("均值 {0:F4} vs {1:F4}", meanMapped, meanDirect));
@@ -310,7 +310,7 @@ namespace SharpGIS.SelfTest
             // 带图层栈：应列出所有已打开文件，网格不一致的置灰并注明原因
             if (form != null && form.Stack != null && form.Stack.Count >= 2)
             {
-                using (var dlg2 = new SharpGIS.UI.Dialogs.BandCalcDialog(layer, form.Stack))
+                using (var dlg2 = new GeoRaster.UI.Dialogs.BandCalcDialog(layer, form.Stack))
                 {
                     dlg2.Show();
                     Pump(1);
@@ -359,14 +359,14 @@ namespace SharpGIS.SelfTest
             var canvas = form.Canvas;
 
             // 1) 方向：从正右划到正下应为 +90°（顺时针为正）
-            double d = SharpGIS.UI.MapCanvas.RotationDeltaDeg(new Point(100, 100),
+            double d = GeoRaster.UI.MapCanvas.RotationDeltaDeg(new Point(100, 100),
                 new Point(200, 100), new Point(100, 200));
             log.Check(Math.Abs(d - 90) < 1e-6, "旋转角度差顺时针为正", d.ToString("F2") + "°");
 
             // 2) 指北针针尖方向
-            var up = SharpGIS.UI.MapCanvas.NorthTip(new PointF(0, 0), 0, 10);
-            var right = SharpGIS.UI.MapCanvas.NorthTip(new PointF(0, 0), 90, 10);
-            var down = SharpGIS.UI.MapCanvas.NorthTip(new PointF(0, 0), 180, 10);
+            var up = GeoRaster.UI.MapCanvas.NorthTip(new PointF(0, 0), 0, 10);
+            var right = GeoRaster.UI.MapCanvas.NorthTip(new PointF(0, 0), 90, 10);
+            var down = GeoRaster.UI.MapCanvas.NorthTip(new PointF(0, 0), 180, 10);
             bool dirOk = Math.Abs(up.Y + 10) < 0.01 && Math.Abs(up.X) < 0.01
                       && Math.Abs(right.X - 10) < 0.01 && Math.Abs(right.Y) < 0.01
                       && Math.Abs(down.Y - 10) < 0.01;
@@ -476,17 +476,17 @@ namespace SharpGIS.SelfTest
 
             var dialogs = new System.Collections.Generic.List<Form>
             {
-                new SharpGIS.UI.Dialogs.ExportDialog(layer),
-                new SharpGIS.UI.Dialogs.WarpDialog(layer, layer.Extent, layer.PixelSizeX, 0, form.Stack),
-                new SharpGIS.UI.Dialogs.OverviewDialog(layer),
-                new SharpGIS.UI.Dialogs.BandCalcDialog(layer),
-                new SharpGIS.UI.Dialogs.DemDialog(layer),
-                new SharpGIS.UI.Dialogs.FilterDialog(layer),
-                new SharpGIS.UI.Dialogs.EnhanceDialog(layer),
-                new SharpGIS.UI.Dialogs.KMeansDialog(layer)
+                new GeoRaster.UI.Dialogs.ExportDialog(layer),
+                new GeoRaster.UI.Dialogs.WarpDialog(layer, layer.Extent, layer.PixelSizeX, 0, form.Stack),
+                new GeoRaster.UI.Dialogs.OverviewDialog(layer),
+                new GeoRaster.UI.Dialogs.BandCalcDialog(layer),
+                new GeoRaster.UI.Dialogs.DemDialog(layer),
+                new GeoRaster.UI.Dialogs.FilterDialog(layer),
+                new GeoRaster.UI.Dialogs.EnhanceDialog(layer),
+                new GeoRaster.UI.Dialogs.KMeansDialog(layer)
             };
             if (form.Stack.Count >= 2)
-                dialogs.Add(new SharpGIS.UI.Dialogs.FusionDialog(layer, form.Stack));
+                dialogs.Add(new GeoRaster.UI.Dialogs.FusionDialog(layer, form.Stack));
 
             foreach (var dlg in dialogs)
             {
@@ -532,7 +532,7 @@ namespace SharpGIS.SelfTest
             var layer = form.Stack.TopVisible();
             if (layer == null) return;
 
-            var dialog = new SharpGIS.UI.Dialogs.CaMarkovDialog(layer, form.Stack);
+            var dialog = new GeoRaster.UI.Dialogs.CaMarkovDialog(layer, form.Stack);
             try
             {
                 dialog.StartPosition = FormStartPosition.Manual;
@@ -546,8 +546,8 @@ namespace SharpGIS.SelfTest
                 var periods = field == null ? null : field.GetValue(dialog) as System.Collections.IList;
                 if (periods != null && periods.Count == 0)
                 {
-                    periods.Add(new SharpGIS.Processing.CaPeriod { Path = layer.SourcePath, Band = 1, Year = 0 });
-                    periods.Add(new SharpGIS.Processing.CaPeriod { Path = layer.SourcePath, Band = 1, Year = 0 });
+                    periods.Add(new GeoRaster.Processing.CaPeriod { Path = layer.SourcePath, Band = 1, Year = 0 });
+                    periods.Add(new GeoRaster.Processing.CaPeriod { Path = layer.SourcePath, Band = 1, Year = 0 });
                     var refresh = dialog.GetType().GetMethod("RefreshPeriodList",
                         System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
                     if (refresh != null) refresh.Invoke(dialog, null);
@@ -583,8 +583,8 @@ namespace SharpGIS.SelfTest
                 try { dialog.Hide(); dialog.Dispose(); } catch { }
             }
 
-            var viewer = new SharpGIS.UI.Dialogs.CaMarkovResultDialog(
-                SharpGIS.UI.Dialogs.CaMarkovResultDialog.Sample(), "结果图表（自检）");
+            var viewer = new GeoRaster.UI.Dialogs.CaMarkovResultDialog(
+                GeoRaster.UI.Dialogs.CaMarkovResultDialog.Sample(), "结果图表（自检）");
             try
             {
                 viewer.StartPosition = FormStartPosition.Manual;

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SharpGIS.Services
+namespace GeoRaster.Services
 {
     /// <summary>英文译文（第 2 段：CA-Markov 对话框、结果窗口、导出/重投影对话框）。</summary>
     public static partial class Lang
@@ -165,8 +165,8 @@ namespace SharpGIS.Services
             d["转移分析（不写文件）"] = "Transition analysis (nothing written)";
             d["特征重要性："] = "Feature importance: ";
             d["选择随机森林模型（.npz）"] = "Select a random-forest model (.npz)";
-            d["SharpGIS CA-Markov 模型|*.npz|所有文件|*.*"] =
-                "SharpGIS CA-Markov model|*.npz|All files|*.*";
+            d["GeoRaster Studio CA-Markov 模型|*.npz|所有文件|*.*"] =
+                "GeoRaster Studio CA-Markov model|*.npz|All files|*.*";
             d["至少需要两期土地利用数据（当前 "] = "At least two land-use periods are required (currently ";
             d[" 期）。"] = ").";
             d["文件不存在："] = "File not found: ";

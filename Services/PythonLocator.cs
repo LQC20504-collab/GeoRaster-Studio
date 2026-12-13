@@ -6,8 +6,8 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 
-using SharpGIS.Services;
-namespace SharpGIS.Services
+using GeoRaster.Services;
+namespace GeoRaster.Services
 {
     /// <summary>一次 Python 环境探测的结果。</summary>
     public sealed class PythonEnvironment
@@ -57,7 +57,7 @@ namespace SharpGIS.Services
 
     /// <summary>
     /// 定位一个带齐 numpy/scipy/sklearn/rasterio/matplotlib 的 Python 解释器。
-    /// 顺序：用户上次选定 → 环境变量 SHARPGIS_PYTHON → 常见 conda/系统路径 → PATH。
+    /// 顺序：用户上次选定 → 环境变量 GEORASTER_PYTHON → 常见 conda/系统路径 → PATH。
     /// 结果缓存，避免每次打开对话框都起进程探测。
     /// </summary>
     public static class PythonLocator
@@ -69,13 +69,13 @@ namespace SharpGIS.Services
         private static PythonEnvironment _cached;
         private static readonly object Gate = new object();
 
-        /// <summary>保存用户选定解释器的文件（%APPDATA%\SharpGIS\camarkov_python.txt）。</summary>
+        /// <summary>保存用户选定解释器的文件（%APPDATA%\GeoRasterStudio\camarkov_python.txt）。</summary>
         public static string SettingsPath
         {
             get
             {
                 string dir = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SharpGIS");
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GeoRasterStudio");
                 return Path.Combine(dir, "camarkov_python.txt");
             }
         }
@@ -152,7 +152,7 @@ namespace SharpGIS.Services
             }
 
             Add(SavedPath);
-            Add(Environment.GetEnvironmentVariable("SHARPGIS_PYTHON"));
+            Add(Environment.GetEnvironmentVariable("GEORASTER_PYTHON"));
             Add(Environment.GetEnvironmentVariable("CONDA_PYTHON_EXE"));
 
             // 常见 conda 安装位置（本机与通用布局）

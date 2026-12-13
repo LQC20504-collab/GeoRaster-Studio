@@ -1,10 +1,10 @@
 using System;
 using System.IO;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
     /// <summary>
     /// 金字塔（overview）构建。源数据只读，因此先把数据复制到目标文件，再在副本上建立内置金字塔，

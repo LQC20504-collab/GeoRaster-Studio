@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.Processing;
+using GeoRaster.Models;
+using GeoRaster.Processing;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI.Dialogs
+using GeoRaster.Services;
+namespace GeoRaster.UI.Dialogs
 {
     /// <summary>波段计算器：b1/b2 是占位符，可映射到任意已打开（同网格）文件的波段。</summary>
     public sealed class BandCalcDialog : ProcessingDialogBase

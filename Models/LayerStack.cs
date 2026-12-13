@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SharpGIS.Models
+namespace GeoRaster.Models
 {
     /// <summary>
     /// 图层栈：索引 0 为最底层，末尾为最顶层（与 QGIS 面板顺序相反显示）。

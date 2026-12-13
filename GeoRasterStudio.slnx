@@ -2,7 +2,7 @@
   <Configurations>
     <Platform Name="Any CPU" />
   </Configurations>
-  <Project Path="SharpGIS.csproj">
+  <Project Path="GeoRasterStudio.csproj">
     <Platform Project="Any CPU" />
   </Project>
 </Solution>

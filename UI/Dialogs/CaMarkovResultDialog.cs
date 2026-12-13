@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
-using SharpGIS.Processing;
-using SharpGIS.UI.Controls;
+using GeoRaster.Processing;
+using GeoRaster.UI.Controls;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI.Dialogs
+using GeoRaster.Services;
+namespace GeoRaster.UI.Dialogs
 {
     /// <summary>CA-Markov 结果看图窗口：转移矩阵、面积变化、精度、特征重要性、对比图、变化热点。</summary>
     public sealed class CaMarkovResultDialog : Form

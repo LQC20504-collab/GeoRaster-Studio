@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SharpGIS.Services
+namespace GeoRaster.Services
 {
     /// <summary>英文译文（第 1 段：GDAL 引导、模型层、处理算子）。</summary>
     public static partial class Lang
@@ -186,7 +186,7 @@ namespace SharpGIS.Services
             d["金字塔完成"] = "Overviews finished";
             d["无法以可写方式打开: "] = "Cannot open for writing: ";
             d["建立金字塔失败："] = "Building overviews failed: ";
-            d["SharpGIS输出"] = "SharpGIS Output";
+            d["GeoRaster Studio 输出"] = "GeoRaster Studio Output";
             d["请指定输出文件路径"] = "Please specify an output path";
             d["输出路径不能与源文件相同（源数据只读）:\r\n"] =
                 "The output path must differ from the source file (source data is read-only):\r\n";
@@ -217,7 +217,7 @@ namespace SharpGIS.Services
             d["重投影失败："] = "Reprojection failed: ";
             d["无法识别的坐标系: "] = "Unrecognised CRS: ";
 
-            d["SharpGIS 启动失败"] = "SharpGIS failed to start";
+            d["GeoRaster Studio 启动失败"] = "GeoRaster Studio failed to start";
             d["文件不存在: "] = "File not found: ";
             d["打开影像失败: "] = "Failed to open the raster: ";
             d["GDAL 无法识别该文件: "] = "GDAL does not recognise this file: ";

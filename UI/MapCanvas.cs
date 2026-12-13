@@ -3,11 +3,11 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.Rendering;
+using GeoRaster.Models;
+using GeoRaster.Rendering;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI
+using GeoRaster.Services;
+namespace GeoRaster.UI
 {
         /// <summary>画布交互工具：平移、放大、缩小、框选缩放、识别、旋转。</summary>
     public enum MapTool { Pan, ZoomIn, ZoomOut, ZoomRect, Identify, Rotate }

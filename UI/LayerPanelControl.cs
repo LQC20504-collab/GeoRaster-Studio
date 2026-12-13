@@ -1,10 +1,10 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.UI
+using GeoRaster.Services;
+namespace GeoRaster.UI
 {
     /// <summary>图层右键菜单的命令标识。</summary>
     public enum LayerMenuCommand

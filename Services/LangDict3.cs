@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SharpGIS.Services
+namespace GeoRaster.Services
 {
     /// <summary>英文译文（第 3 段：算子对话框、图层面板、主窗口、右侧面板）。</summary>
     public static partial class Lang
@@ -108,7 +108,7 @@ namespace SharpGIS.Services
             d["影像融合需要至少两个图层（多光谱 + 全色）"] =
                 "Pan-sharpening needs at least two layers (multispectral + panchromatic)";
 
-            d["SharpGIS 1.0 — 栅格遥感影像处理平台"] = "SharpGIS 1.0 — Raster Remote Sensing Platform";
+            d["GeoRaster Studio 1.0 — 栅格遥感影像处理平台"] = "GeoRaster Studio 1.0 — Raster Remote Sensing Platform";
             d["符号化"] = "Symbology";
             d["直方图"] = "Histogram";
             d["识别"] = "Identify";
@@ -135,7 +135,7 @@ namespace SharpGIS.Services
             d["处理(&P)"] = "&Processing";
             d["帮助(&H)"] = "&Help";
             d["快捷键一览"] = "Keyboard shortcuts";
-            d["关于 SharpGIS"] = "About SharpGIS";
+            d["关于 GeoRaster Studio"] = "About GeoRaster Studio";
             d["打开栅格影像 (Ctrl+O)"] = "Open raster (Ctrl+O)";
             d["平移（拖动地图）"] = "Pan (drag the map)";
             d["放大（点击）"] = "Zoom in (click)";
@@ -175,8 +175,8 @@ namespace SharpGIS.Services
             d["Esc  取消旋转 / 回到平移工具\r\n"] = "Esc  Cancel rotation / back to pan\r\n";
             d["滚轮  以光标为锚点缩放；拖动  平移；双击图层  打开符号化"] =
                 "Wheel  zoom at cursor; drag  pan; double-click a layer  symbology";
-            d["SharpGIS 1.0\r\n\r\nC# + GDAL 实现的栅格 GIS（QGIS 栅格功能子集）\r\n"] =
-                "SharpGIS 1.0\r\n\r\nA raster GIS built with C# + GDAL (a subset of QGIS raster tools)\r\n";
+            d["GeoRaster Studio 1.0\r\n\r\nC# + GDAL 实现的栅格 GIS（QGIS 栅格功能子集）\r\n"] =
+                "GeoRaster Studio 1.0\r\n\r\nA raster GIS built with C# + GDAL (a subset of QGIS raster tools)\r\n";
             d["GDAL 版本："] = "GDAL version: ";
             d["支持多图层叠加、符号化、直方图、识别、重投影、裁剪、波段计算、DEM、滤波、融合、分类等。\r\n"] =
                 "Supports multiple layers, symbology, histograms, identify, reprojection, clipping, band maths, DEM, filters, pan-sharpening, classification and more.\r\n";

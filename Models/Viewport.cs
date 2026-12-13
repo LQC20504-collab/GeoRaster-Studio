@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace SharpGIS.Models
+namespace GeoRaster.Models
 {
     /// <summary>
     /// 二维视口：视图状态由中心地理坐标、分辨率（每屏幕像素的地图单位）与旋转角决定，

@@ -1,9 +1,9 @@
 using System;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
         /// <summary>空域滤波类型：均值、中值、高斯、拉普拉斯锐化、Sobel 边缘。</summary>
     public enum FilterKind { Mean, Median, Gauss, Sharpen, Sobel }

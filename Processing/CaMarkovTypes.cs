@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Web.Script.Serialization;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
     /// <summary>一个类别的面积统计行。</summary>
     public sealed class CaAreaRow

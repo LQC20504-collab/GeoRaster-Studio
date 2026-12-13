@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>
     /// 运行时反射探针：把 GDAL 托管绑定里真实存在的关键签名打印出来，
@@ -18,7 +18,7 @@ namespace SharpGIS.SelfTest
             var sb = new StringBuilder();
             void P(string s) { sb.AppendLine(s); ConsoleBridge.Write(s); }
 
-            P("=== SharpGIS API 探针 ===");
+            P("=== GeoRaster Studio API 探针 ===");
             P("时间: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
             P("GDAL 版本: " + SafeVersion());
             P("程序目录: " + AppContext.BaseDirectory);

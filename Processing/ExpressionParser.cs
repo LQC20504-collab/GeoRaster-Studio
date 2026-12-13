@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
     /// <summary>波段计算器表达式：词法 + 递归下降语法分析，编译成可直接对像素求值的委托。</summary>
     public sealed class CompiledExpression

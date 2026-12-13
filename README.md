@@ -1,9 +1,9 @@
-# SharpGIS
+# GeoRaster Studio
 
 **Windows 上的栅格遥感影像处理平台** —— C# + GDAL 实现，界面与交互参考 QGIS 的栅格功能子集；
 土地利用变化预测（CA-Markov + 随机森林）交给可选的 Python 引擎执行。
 
-![SharpGIS 主界面](docs/screenshot.png)
+![GeoRaster Studio 主界面](docs/screenshot.png)
 
 ## 功能
 
@@ -53,12 +53,12 @@
 ## 构建与运行
 
 ```bash
-dotnet build SharpGIS.csproj
-bin\Debug\net48\SharpGIS.exe
+dotnet build GeoRasterStudio.csproj
+bin\Debug\net48\GeoRasterStudio.exe
 ```
 
-- 请**显式指定 csproj**：`dotnet build` 不带参数时可能走 `SharpGIS.slnx`，输出到另一套目录。
-- GDAL 3.12.1 由 NuGet 还原；`SharpGIS.csproj` 中的 `CopyGdalRuntime` 目标只把 **x64** 原生库与
+- 请**显式指定 csproj**：`dotnet build` 不带参数时可能走 `GeoRasterStudio.slnx`，输出到另一套目录。
+- GDAL 3.12.1 由 NuGet 还原；`GeoRasterStudio.csproj` 中的 `CopyGdalRuntime` 目标只把 **x64** 原生库与
   `data/`、`share/` 复制到 `bin\Debug\net48\gdal\`，根目录不会平铺 DLL。
 - 程序必须在输出目录下运行——`GdalBootstrap` 按 `AppContext.BaseDirectory` 查找原生库。
 
@@ -68,17 +68,17 @@ bin\Debug\net48\SharpGIS.exe
 `multi.tif`（400×400、3 波段）、`pan.tif`（单波段），然后：
 
 ```bash
-set SHARPGIS_TESTDATA=D:\path\to\testdata
+set GEORASTER_TESTDATA=D:\path\to\testdata
 
-bin\Debug\net48\SharpGIS.exe --selftest
-bin\Debug\net48\SharpGIS.exe --selftest --step=ui --out=artifacts\ui
-bin\Debug\net48\SharpGIS.exe --selftest --step=lang --lang=en
+bin\Debug\net48\GeoRasterStudio.exe --selftest
+bin\Debug\net48\GeoRasterStudio.exe --selftest --step=ui --out=artifacts\ui
+bin\Debug\net48\GeoRasterStudio.exe --selftest --step=lang --lang=en
 ```
 
 | 参数 | 作用 |
 |---|---|
 | `--step=open\|render\|process\|camarkov\|ui\|audit\|lang` | 只跑某一步，缺省 `all` |
-| `--data=<dir>` | 测试数据目录（优先于 `SHARPGIS_TESTDATA`） |
+| `--data=<dir>` | 测试数据目录（优先于 `GEORASTER_TESTDATA`） |
 | `--out=<dir>` | 产物目录，默认 `bin\...\artifacts\selftest\<时间戳>` |
 | `--lang=en` | 强制英文界面跑一遍 |
 
@@ -86,7 +86,7 @@ bin\Debug\net48\SharpGIS.exe --selftest --step=lang --lang=en
 - `--step=audit` 会逐对话框检查控件越界、文本截断、同级重叠、标签页被挤出等问题，并截图；
   截图写在 `--out` 目录下，可直接目视核对。
 - `--step=lang` 会全量校验译文表无中文残留、无中文标点，并抽检反查映射。
-- `bin\Debug\net48\SharpGIS.exe --probe` 把当前 GDAL C# 绑定的真实签名反射输出到
+- `bin\Debug\net48\GeoRasterStudio.exe --probe` 把当前 GDAL C# 绑定的真实签名反射输出到
   `artifacts\api_probe.log`；升级 GDAL 前先看它，绑定命名与上游文档并不一致。
 
 ## CA-Markov 子系统（可选）
@@ -97,7 +97,7 @@ bin\Debug\net48\SharpGIS.exe --selftest --step=lang --lang=en
 python -m pip install -r Engine/requirements.txt
 ```
 
-解释器定位顺序：界面上次选定 → 环境变量 `SHARPGIS_PYTHON` → conda/系统常见路径 → `PATH`；
+解释器定位顺序：界面上次选定 → 环境变量 `GEORASTER_PYTHON` → conda/系统常见路径 → `PATH`；
 要求 numpy / scipy / scikit-learn / rasterio / matplotlib 均可导入。
 
 引擎三种模式：`analyze`（转移矩阵 + 面积）、`train`（按类别对导出随机森林）、

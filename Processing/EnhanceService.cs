@@ -1,9 +1,9 @@
 using System;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
         /// <summary>增强方式：线性拉伸到 8bit、直方图均衡到 8bit。</summary>
     public enum EnhanceKind { StretchToByte, EqualizeToByte }

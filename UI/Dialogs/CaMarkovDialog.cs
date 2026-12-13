@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Services;
 
-namespace SharpGIS.UI.Dialogs
+namespace GeoRaster.UI.Dialogs
 {
     /// <summary>
     /// 土地利用变化预测（CA-Markov）参数对话框。
@@ -815,7 +815,7 @@ namespace SharpGIS.UI.Dialogs
                 {
                     Params = p,
                     ModelToSave = modelPath,
-                    FigureDirectory = Path.Combine(Path.GetTempPath(), "SharpGIS", "camarkov_preview"),
+                    FigureDirectory = Path.Combine(Path.GetTempPath(), "GeoRasterStudio", "camarkov_preview"),
                     TimeoutMinutes = 60
                 }, reporter);
                 return modelPath;
@@ -839,7 +839,7 @@ namespace SharpGIS.UI.Dialogs
             var job = JobRunner.Run(this, Lang.T("转移矩阵分析"), reporter =>
             {
                 result = CaMarkovEngine.Analyze(p,
-                    Path.Combine(Path.GetTempPath(), "SharpGIS", "camarkov_preview"), reporter);
+                    Path.Combine(Path.GetTempPath(), "GeoRasterStudio", "camarkov_preview"), reporter);
                 return "ok";
             });
             if (job.IsCancelled) return;
@@ -862,7 +862,7 @@ namespace SharpGIS.UI.Dialogs
         {
             string dir = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "SharpGIS", "camarkov", "models");
+                "GeoRasterStudio", "camarkov", "models");
             string name = "camarkov_rf_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".npz";
             return Path.Combine(dir, name);
         }
@@ -872,7 +872,7 @@ namespace SharpGIS.UI.Dialogs
             using (var dlg = new OpenFileDialog
             {
                 Title = Lang.T("选择随机森林模型（.npz）"),
-                Filter = Lang.T("SharpGIS CA-Markov 模型|*.npz|所有文件|*.*")
+                Filter = Lang.T("GeoRaster Studio CA-Markov 模型|*.npz|所有文件|*.*")
             })
             {
                 if (dlg.ShowDialog(this) == DialogResult.OK) _modelPath.Text = dlg.FileName;
@@ -1467,7 +1467,7 @@ namespace SharpGIS.UI.Dialogs
                 using (var dlg = new SaveFileDialog
                 {
                     Title = title,
-                    Filter = Lang.T("SharpGIS CA-Markov 模型|*.npz|所有文件|*.*"),
+                    Filter = Lang.T("GeoRaster Studio CA-Markov 模型|*.npz|所有文件|*.*"),
                     FileName = Path.GetFileName(box.Text ?? "")
                 })
                 {

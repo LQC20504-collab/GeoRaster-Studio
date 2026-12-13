@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using OSGeo.GDAL;
 using OSGeo.OSR;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Services;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>
     /// CA-Markov 功能自检：合成一张确定的土地利用序列，跑通 analyze / predict / 模型复用，

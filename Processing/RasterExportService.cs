@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
     /// <summary>格式转换/导出的参数。</summary>
     public sealed class ExportOptions

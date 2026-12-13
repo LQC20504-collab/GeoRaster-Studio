@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using OSGeo.GDAL;
-using SharpGIS.Models;
+using GeoRaster.Models;
 
-using SharpGIS.Services;
-namespace SharpGIS.Services
+using GeoRaster.Services;
+namespace GeoRaster.Services
 {
     /// <summary>数据集打开与元数据抽取。</summary>
     public static class DatasetService
@@ -55,7 +55,7 @@ namespace SharpGIS.Services
         /// <summary>把带旋转的影像包装为北向上的临时 VRT。失败时返回 null（退回原样打开）。</summary>
         private static RasterLayer RectifyRotated(RasterLayer layer)
         {
-            string tempDir = Path.Combine(Path.GetTempPath(), "SharpGIS");
+            string tempDir = Path.Combine(Path.GetTempPath(), "GeoRasterStudio");
             string vrtPath = null;
             try
             {

@@ -5,19 +5,19 @@ using System.Runtime.InteropServices;
 using Gdal = OSGeo.GDAL.Gdal;
 using OSGeo.GDAL;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
     /// <summary>处理算子公用工具：输出路径校验、格式映射、进度回调与失败清理。</summary>
     public static class ProcessingUtil
     {
-        /// <summary>默认输出目录：我的文档\SharpGIS输出。</summary>
+        /// <summary>默认输出目录：我的文档\GeoRaster Studio 输出。</summary>
         public static string DefaultOutputDirectory
         {
             get
             {
                 string dir = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), Lang.T("SharpGIS输出"));
+                    Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), Lang.T("GeoRaster Studio 输出"));
                 try { Directory.CreateDirectory(dir); } catch { }
                 return dir;
             }

@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Services;
 
-namespace SharpGIS.UI.Dialogs
+namespace GeoRaster.UI.Dialogs
 {
     /// <summary>处理对话框基类：输出路径、完成后加载、确定/取消与后台执行。</summary>
     public abstract class ProcessingDialogBase : Form

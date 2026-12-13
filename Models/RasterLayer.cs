@@ -4,8 +4,8 @@ using System.Drawing.Imaging;
 using System.Threading;
 using OSGeo.GDAL;
 
-using SharpGIS.Services;
-namespace SharpGIS.Models
+using GeoRaster.Services;
+namespace GeoRaster.Models
 {
     /// <summary>
     /// 一个栅格图层：独占持有一个 GDAL Dataset，并提供元数据、统计信息与渲染所需的全部状态。

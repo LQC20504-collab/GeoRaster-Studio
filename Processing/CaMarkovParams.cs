@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Web.Script.Serialization;
 
-using SharpGIS.Services;
-namespace SharpGIS.Processing
+using GeoRaster.Services;
+namespace GeoRaster.Processing
 {
     /// <summary>引擎运行模式。</summary>
     public enum CaPredictionMode
@@ -271,7 +271,7 @@ namespace SharpGIS.Processing
                 { "seed", Seed },
                 { "chunk", Chunk },
                 // 引擎据此决定报告与图表用中文还是英文
-                { "lang", SharpGIS.Services.Lang.Current }
+                { "lang", GeoRaster.Services.Lang.Current }
             };
 
             var rf = new Dictionary<string, object>

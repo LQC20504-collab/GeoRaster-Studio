@@ -1,11 +1,11 @@
 using System;
 using System.IO;
 using OSGeo.GDAL;
-using SharpGIS.Models;
-using SharpGIS.Processing;
-using SharpGIS.Services;
+using GeoRaster.Models;
+using GeoRaster.Processing;
+using GeoRaster.Services;
 
-namespace SharpGIS.SelfTest
+namespace GeoRaster.SelfTest
 {
     /// <summary>处理算子自检：逐个算子跑通并断言产物属性。</summary>
     internal static class ProcessingTests
